@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FixDesk</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+    <a class="navbar-brand fw-bold" href="/">FixDesk</a>
+    <div class="ms-auto d-flex align-items-center gap-3">
+        @if (User.Identity!.IsAuthenticated)
+        {
+            <span class="text-light">
+                @User.FindFirst("nombre")?.Value
+                <span class="badge bg-secondary ms-1">
+                    @User.FindFirst("cargo")?.Value
+                </span>
+            </span>
+            <a asp-controller="Ticket" asp-action="Index" class="btn btn-outline-light btn-sm">
+                Mis Tickets
+            </a>
+            @if (User.HasClaim("cargo", "Supervisor"))
+            {
+                <a asp-controller="Ticket" asp-action="PanelSupervisor" class="btn btn-warning btn-sm">
+                    Panel Supervisor
+                </a>
+            }
+            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar sesión</button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-sm">
+                Iniciar sesión
+            </a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-light btn-sm">
+                Registrarse
+            </a>
+        }
+    </div>
+</nav>
+
+<div class="container mt-4">
+    @RenderBody()
+</div>
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

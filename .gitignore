@@ -1,0 +1,43 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IDE/editor folders
+.vs/
+.vscode/
+.idea/
+
+# NuGet
+*.nupkg
+packages/
+
+# Logs
+*.log
+logs/
+
+# Local environment and secrets
+appsettings*.json
+!appsettings.Example.json
+secrets.json
+
+# ASP.NET Core / tooling
+Properties/launchSettings.json
+
+# EF Core local database artifacts (if used)
+*.db
+*.db-shm
+*.db-wal
+
+# Frontend dependencies (if added later)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db

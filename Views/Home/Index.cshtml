@@ -1,0 +1,22 @@
+﻿<div class="text-center mt-5">
+    <h1 class="display-5 fw-bold">FixDesk</h1>
+    <p class="lead text-muted">Sistema interno de tickets de soporte técnico</p>
+
+    @if (User.Identity!.IsAuthenticated)
+    {
+        <a asp-controller="Ticket" asp-action="Index" class="btn btn-primary btn-lg mt-3">
+            Ver mis tickets
+        </a>
+    }
+    else
+    {
+        <div class="mt-3 d-flex justify-content-center gap-3">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">
+                Iniciar sesión
+            </a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary btn-lg">
+                Registrarse
+            </a>
+        </div>
+    }
+</div>
